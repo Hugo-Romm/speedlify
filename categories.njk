@@ -61,7 +61,9 @@ counts:
 					{%- if site[newestKey].error %}<span class="leaderboard-redirect-error">Error</span>{% endif -%}
 				</td>
 				<td class="leaderboard-hide-md">
-					<img src="{{ site[newestKey].url | generatorImageUrl }}" width="60" height="60" alt="Generator for {{ site[newestKey].url | displayUrl }}" class="leaderboard-list-entry-thumbnail small" loading="lazy" decoding="async">
+					{% if sites[vertical].generator and sites[vertical].generatorIcon %}
+					<a href="https://astro.build/" title="Built with {{ sites[vertical].generator }}"><img src="{{ sites[vertical].generatorIcon | url }}" width="60" height="60" alt="{{ sites[vertical].generator }}" class="leaderboard-list-entry-thumbnail small" loading="lazy" decoding="async"></a>
+					{% else %}<img src="{{ site[newestKey].url | generatorImageUrl }}" width="60" height="60" alt="Generator for {{ site[newestKey].url | displayUrl }}" class="leaderboard-list-entry-thumbnail small" loading="lazy" decoding="async">{% endif %}
 				</td>
 				<td class="leaderboard-hide-md">
 					<img src="{{ site[newestKey].url | hostingImageUrl }}" width="60" height="60" alt="Hosting avatar for {{ site[newestKey].url | displayUrl }}" class="leaderboard-list-entry-thumbnail small" loading="lazy" decoding="async">

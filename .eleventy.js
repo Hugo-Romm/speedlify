@@ -339,6 +339,8 @@ module.exports = function(eleventyConfig) {
 
 	// Assets
 	eleventyConfig.addPassthroughCopy({
+		"./assets/favicon.svg": "favicon.svg",
+		"./assets/astro.svg": "astro.svg",
 		"./node_modules/chartist/dist/chartist.js": "chartist.js",
 		"./node_modules/chartist/dist/chartist.css.map": "chartist.css.map",
 	});
